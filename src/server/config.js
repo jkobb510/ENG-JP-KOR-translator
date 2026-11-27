@@ -8,3 +8,8 @@ if (process.env.GOOGLE_CLOUD_KEY_JSON) {
   fs.writeFileSync(credentialsPath, process.env.GOOGLE_CLOUD_KEY_JSON);
   process.env.GOOGLE_APPLICATION_CREDENTIALS = credentialsPath;
 }
+
+module.exports = {
+  geminiApiKey: process.env.GEMINI_API_KEY || null,
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+};

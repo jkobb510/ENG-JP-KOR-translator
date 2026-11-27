@@ -2,11 +2,16 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const path = require('path');
 const cors = require('cors');
+const { GoogleGenAI } = require('@google/genai');
+const config = require('./config');
 const rowsRoutes = require('./rowsRoutes');
-const translationRoutes = require('./translationRoutes');
+const createTranslationRouter = require('./translationRoutes');
 const speechRoutes = require('./speechRoutes');
 
 const app = express();
+const geminiClient = config.geminiApiKey
+  ? new GoogleGenAI({ apiKey: config.geminiApiKey })
+  : null;
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
   .split(',')
   .map(origin => origin.trim())
@@ -28,7 +33,10 @@ app.use(cors({
 
 app.get('/health', (_req, res) => res.send('ok'));
 app.use('/api/rows', rowsRoutes);
-app.use('/translate', translationRoutes);
+app.use('/translate', createTranslationRouter({
+  geminiClient,
+  geminiModel: config.geminiModel,
+}));
 app.use('/pronounce', speechRoutes);
 
 app.get(/^(?!\/(translate|pronounce|health|api)).*/, (_req, res) => {

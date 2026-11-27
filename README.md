@@ -34,9 +34,10 @@ This application provides an English, Japanese, and Korean study translator. A R
 
 ## Prerequisites
 
-* **Node.js** (v18 or higher)
+* **Node.js** (v22.12 or higher)
 * **Google Cloud Project:** With Translation API and Text-to-Speech API enabled
 * **Google Cloud credentials:** A service account key file or the `GOOGLE_CLOUD_KEY_JSON` environment variable
+* **Gemini API key:** Optional; enables semantic Korean translation for kana-only Japanese input
 * **PostgreSQL:** Optional; configure a connection URL to enable server-side study-row synchronization
 
 ---
@@ -62,12 +63,15 @@ Create a `.env` file in the project root:
 
 ```env
 GOOGLE_CLOUD_KEY_JSON=<service-account-json>
+GEMINI_API_KEY=<gemini-api-key>
+# Optional; defaults to gemini-3.8-flash
+GEMINI_MODEL=gemini-3.8-flash
 ALLOWED_ORIGINS=http://localhost:5173,https://your-production-domain.example
 DATABASE_URL=postgresql://user:password@host:5432/database
 PORT=3000
 ```
 
-`DATABASE_URL` is optional. `POSTGRES_PRIVATE_URL` takes precedence when both database variables are set. In production, configure secrets and origins in the hosting provider rather than committing them to `.env`. If `ALLOWED_ORIGINS` is empty, the API allows all origins; set it explicitly in production.
+`GEMINI_API_KEY` is optional. When configured, Gemini handles Japanese-to-Korean translation for kana-only Japanese input; other translations continue to use Google Cloud Translation. `DATABASE_URL` is optional. `POSTGRES_PRIVATE_URL` takes precedence when both database variables are set. In production, configure secrets and origins in the hosting provider rather than committing them to `.env`. If `ALLOWED_ORIGINS` is empty, the API allows all origins; set it explicitly in production.
 
 ### 4. File Structure
 
@@ -126,7 +130,7 @@ After building, `npm start` serves the frontend from `dist/` together with the A
 
 #### Railway (App + API)
 
-Deploy the repository to a Node.js host that supports the configured environment variables and, if server-side row sync is needed, PostgreSQL. The start command is `npm start`; the `postinstall` script builds the Vite frontend. Set `GOOGLE_CLOUD_KEY_JSON`, `ALLOWED_ORIGINS`, and the database connection URL in the host configuration. Express serves both the built UI and API from the deployed origin.
+Deploy the repository to a Node.js host that supports the configured environment variables and, if server-side row sync is needed, PostgreSQL. The start command is `npm start`; the `postinstall` script builds the Vite frontend. Set `GOOGLE_CLOUD_KEY_JSON`, `GEMINI_API_KEY` (to enable kana-only Japanese-to-Korean translation), `ALLOWED_ORIGINS`, and the database connection URL in the host configuration. Express serves both the built UI and API from the deployed origin.
 
 ---
 
