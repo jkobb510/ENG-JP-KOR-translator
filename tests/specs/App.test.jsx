@@ -80,6 +80,26 @@ describe('[Unit] App', () => {
     expect(await screen.findByText('hello')).toBeInTheDocument();
   });
 
+  test('does not display English again when English is the input', async () => {
+    mockTranslateResponse(() =>
+      createJsonResponse({
+        detected: 'en',
+        ja: { text: 'こんにちは', furigana: null, romanization: 'konnichiwa' },
+        ko: { text: '안녕하세요', romanization: 'annyeonghaseyo' },
+        en: { text: 'hi' },
+        es: { text: 'Hola' }
+      })
+    );
+
+    render(<App />);
+    await typeAndWaitForDebounce('hi');
+
+    expect(await screen.findByText('こんにちは')).toBeInTheDocument();
+    expect(screen.getByText('안녕하세요')).toBeInTheDocument();
+    expect(screen.getByText('Hola')).toBeInTheDocument();
+    expect(document.querySelector('.en-text')).not.toBeInTheDocument();
+  });
+
   test('keeps ordinary English input unchanged by automatic romaji conversion', async () => {
     mockTranslateResponse(() =>
       createJsonResponse({

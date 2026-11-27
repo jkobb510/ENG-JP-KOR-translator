@@ -59,7 +59,7 @@ export default function App() {
               </div>
             )}
 
-            {results.es && (
+            {results.es && results.detected !== 'es' && (
               <div className="lang-block es-block">
                 <div
                   className={`es-text pronounceable${pronounceDisabled.es ? ' disabled' : ''}`}
@@ -70,7 +70,7 @@ export default function App() {
               </div>
             )}
 
-            {results.en && (
+            {results.en && results.detected !== 'en' && (
               <div className="lang-block en-block">
                 <div className="en-text">{results.en.text}</div>
               </div>
