@@ -8,8 +8,8 @@ function escapeHtml(value) {
 
 function buildClipboardContent(rows) {
   const tableRows = [
-    ['Japanese', 'Korean', 'English'],
-    ...rows.map(row => [row.word, row.translation ?? '', row.translation2 ?? ''])
+    ['Japanese', 'Korean', 'English', 'Spanish'],
+    ...rows.map(row => [row.word, row.translation ?? '', row.translation2 ?? '', row.translation3 ?? ''])
   ];
   const text = tableRows.map(columns => columns.join('\t')).join('\n');
   const cellStyle = 'border: 1px solid #000; padding: 6px 10px;';

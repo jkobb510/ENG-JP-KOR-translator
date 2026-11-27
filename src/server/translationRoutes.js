@@ -12,7 +12,7 @@ const {
 const { translateJapaneseToKorean } = require('./geminiTranslation');
 const translationData = require('./translation-data.json');
 
-const supportedLanguages = ['en', 'ja', 'ko'];
+const supportedLanguages = ['en', 'es', 'ja', 'ko'];
 const kanjiPattern = new RegExp(translationData.scriptPatterns.kanji, 'u');
 
 function createTranslationRouter({ geminiClient, geminiModel }) {
@@ -67,11 +67,22 @@ function createTranslationRouter({ geminiClient, geminiModel }) {
           fallbackTranslate: () => translateTo(text, normalizedText, 'ko', detected),
         });
         response.ko = { text: koreanText, romanization: romanizeKorean(koreanText) };
+      } else {
+        response.ko = { text, romanization: romanizeKorean(text) };
       }
 
       if (detected !== 'en') {
         const englishText = await translateTo(text, normalizedText, 'en', detected);
         response.en = { text: englishText };
+      } else {
+        response.en = { text };
+      }
+
+      if (detected !== 'es') {
+        const spanishText = await translateTo(text, normalizedText, 'es', detected);
+        response.es = { text: spanishText };
+      } else {
+        response.es = { text };
       }
 
       res.json(response);

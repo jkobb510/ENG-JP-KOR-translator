@@ -2,12 +2,12 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import StudyRow from '../../src/components/StudyRow.jsx';
 
 describe('StudyRow', () => {
-  test('cycles the study phrase through Korean and English', () => {
+  test('cycles the study phrase through Korean, English, and Spanish', () => {
     render(
       <table>
         <tbody>
           <StudyRow
-            row={{ id: 1, word: '猫', translation: '고양이', translation2: 'cat' }}
+            row={{ id: 1, word: '猫', translation: '고양이', translation2: 'cat', translation3: 'gato' }}
             onUpdateCell={jest.fn()}
             onSaveRow={jest.fn()}
             onDelete={jest.fn()}
@@ -33,6 +33,12 @@ describe('StudyRow', () => {
     });
 
     expect(activePhrase()).toBe('cat');
+    fireEvent.click(screen.getByRole('button', { name: 'Show Spanish' }));
+    fireEvent.transitionEnd(document.querySelector('.study-flip-front'), {
+      propertyName: 'transform'
+    });
+
+    expect(activePhrase()).toBe('gato');
     fireEvent.click(screen.getByRole('button', { name: 'Show Japanese' }));
     fireEvent.transitionEnd(document.querySelector('.study-flip-front'), {
       propertyName: 'transform'

@@ -3,12 +3,22 @@ import useTranslator from './hooks/useTranslator.js';
 import './styles.css';
 
 export default function App() {
-  const { text, results, status, pronounceDisabled, saveRowRef, handleTextChange, handlePronounce, handleSaveToStudy, showResult } = useTranslator();
+  const {
+    text,
+    results,
+    status,
+    pronounceDisabled,
+    saveRowRef,
+    handleTextChange,
+    handlePronounce,
+    handleSaveToStudy,
+    showResult
+  } = useTranslator();
 
   return (
     <>
       <div className="banner">
-        <h2>Translator App (Japanese/Korean)</h2>
+        <h2>Translator App (Japanese/Korean/English/Spanish)</h2>
       </div>
 
       <form id="translateForm" onSubmit={(e) => e.preventDefault()}>
@@ -45,6 +55,17 @@ export default function App() {
                   onClick={() => handlePronounce('ko', results.ko.text)}
                 >
                   {results.ko.text}
+                </div>
+              </div>
+            )}
+
+            {results.es && (
+              <div className="lang-block es-block">
+                <div
+                  className={`es-text pronounceable${pronounceDisabled.es ? ' disabled' : ''}`}
+                  onClick={() => handlePronounce('es', results.es.text)}
+                >
+                  {results.es.text}
                 </div>
               </div>
             )}

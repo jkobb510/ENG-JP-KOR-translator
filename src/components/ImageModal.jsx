@@ -13,10 +13,10 @@ export default function ImageModal({ row, onClose, onUpdateRow }) {
   const importFileInputRef = useRef(null);
 
   function handleTitleBlur(event) {
-    const [word = '', translation = '', translation2 = ''] = event.target.textContent
+    const [word = '', translation = '', translation2 = '', translation3 = ''] = event.target.textContent
       .split(' - ')
       .map(part => part.trim());
-    onUpdateRow({ ...row, word, translation, translation2 });
+    onUpdateRow({ ...row, word, translation, translation2, translation3 });
   }
 
   function handleNotesBlur(event) {
@@ -105,7 +105,7 @@ export default function ImageModal({ row, onClose, onUpdateRow }) {
           onBlur={handleTitleBlur}
           onKeyDown={handleCellKeyDown}
         >
-          {[row?.word, row?.translation, row?.translation2].filter(Boolean).join(' - ')}
+          {[row?.word, row?.translation, row?.translation2, row?.translation3].filter(Boolean).join(' - ')}
         </div>
         <input
           ref={importFileInputRef}

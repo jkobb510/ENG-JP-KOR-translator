@@ -19,6 +19,7 @@ async function initializeDatabase() {
         word TEXT NOT NULL DEFAULT '',
         translation TEXT NOT NULL DEFAULT '',
         translation2 TEXT NOT NULL DEFAULT '',
+        translation3 TEXT NOT NULL DEFAULT '',
         furigana TEXT NOT NULL DEFAULT '',
         image TEXT,
         audio TEXT,
@@ -27,6 +28,7 @@ async function initializeDatabase() {
       )
     `);
     await pool.query("ALTER TABLE study_rows ADD COLUMN IF NOT EXISTS notes TEXT NOT NULL DEFAULT ''");
+    await pool.query("ALTER TABLE study_rows ADD COLUMN IF NOT EXISTS translation3 TEXT NOT NULL DEFAULT ''");
   } catch (error) {
     console.error('Failed to create study_rows table:', error.message);
   }

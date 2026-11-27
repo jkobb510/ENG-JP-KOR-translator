@@ -8,12 +8,12 @@ export default function StudyTable({ onSaveRef }) {
   const { rows, addRow, saveRow, deleteRow, clearRows } = useStudyRows();
   const [imageModalIndex, setImageModalIndex] = useState(null);
 
-  function handleAddRow(word, translation, translation2, furigana) {
+  function handleAddRow(word, translation, translation2, translation3, furigana) {
     if (!word || !translation) {
       alert('Please enter text and get a translation first.');
       return;
     }
-    addRow({ word, translation, translation2, furigana });
+    addRow({ word, translation, translation2, translation3, furigana });
   }
 
   function updateCell(index, field, value) {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { getTranslateAPI } from '../api/translate.js';
+import { convertLikelyJapaneseRomajiToHiragana } from '../utils/japaneseRomaji.js';
 import usePronunciation from './usePronunciation.js';
 
 const TRANSLATE_DEBOUNCE_MS = 1000;
@@ -32,7 +33,8 @@ export default function useTranslator() {
     setStatus('Translating...');
 
     try {
-      const response = await getTranslateAPI(nextText);
+      const translationText = convertLikelyJapaneseRomajiToHiragana(nextText);
+      const response = await getTranslateAPI(translationText);
       const contentType = response.headers.get('content-type');
 
       if (!contentType || !contentType.includes('application/json')) {
@@ -77,7 +79,8 @@ export default function useTranslator() {
     const japanese = results.ja.text;
     const korean = results.ko?.text ?? (isHangul(input) ? input : '');
     const english = results.en?.text ?? (isEnglish(input) ? input : '');
-    saveRowRef.current(japanese, korean, english, results.ja.furigana ?? '');
+    const spanish = results.es?.text ?? '';
+    saveRowRef.current(japanese, korean, english, spanish, results.ja.furigana ?? '');
   }
 
   return {

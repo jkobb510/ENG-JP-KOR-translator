@@ -44,7 +44,8 @@ describe('[Unit] App', () => {
       createJsonResponse({
         detected: 'en',
         ja: { text: 'こんにちは', furigana: null, romanization: 'konnichiwa' },
-        ko: { text: '안녕하세요', romanization: 'annyeonghaseyo' }
+        ko: { text: '안녕하세요', romanization: 'annyeonghaseyo' },
+        es: { text: 'hola' }
       })
     );
 
@@ -59,6 +60,58 @@ describe('[Unit] App', () => {
 
     expect(await screen.findByText('こんにちは')).toBeInTheDocument();
     expect(screen.getByText('안녕하세요')).toBeInTheDocument();
+    expect(screen.getByText('hola')).toBeInTheDocument();
+  });
+
+  test('renders English when Spanish is the input', async () => {
+    mockTranslateResponse(() =>
+      createJsonResponse({
+        detected: 'es',
+        ja: { text: 'こんにちは', furigana: null, romanization: 'konnichiwa' },
+        ko: { text: '안녕하세요', romanization: 'annyeonghaseyo' },
+        en: { text: 'hello' },
+        es: { text: 'hola' }
+      })
+    );
+
+    render(<App />);
+    await typeAndWaitForDebounce('hola');
+
+    expect(await screen.findByText('hello')).toBeInTheDocument();
+  });
+
+  test('keeps ordinary English input unchanged by automatic romaji conversion', async () => {
+    mockTranslateResponse(() =>
+      createJsonResponse({
+        detected: 'en',
+        ja: { text: 'こんにちは', furigana: null, romanization: 'konnichiwa' },
+        ko: { text: '안녕하세요', romanization: 'annyeonghaseyo' }
+      })
+    );
+
+    render(<App />);
+    await typeAndWaitForDebounce('hello');
+
+    const [, options] = getTranslateCalls()[0];
+    expect(JSON.parse(options.body)).toEqual({ text: 'hello' });
+  });
+
+  test('converts likely Japanese romaji input to hiragana automatically', async () => {
+    mockTranslateResponse(() =>
+      createJsonResponse({
+        detected: 'ja',
+        ja: { text: 'たけし', furigana: null, romanization: 'takeshi' },
+        ko: { text: '다케시', romanization: 'takeshi' }
+      })
+    );
+
+    render(<App />);
+    await typeAndWaitForDebounce('takeshi');
+
+    const [, options] = getTranslateCalls()[0];
+    expect(JSON.parse(options.body)).toEqual({ text: 'たけし' });
+    expect(await screen.findByText('たけし')).toBeInTheDocument();
+    expect(screen.getByText('다케시')).toBeInTheDocument();
   });
 
   test('shows the server error message on an HTTP error response', async () => {

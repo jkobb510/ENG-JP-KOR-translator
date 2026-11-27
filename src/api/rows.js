@@ -12,6 +12,7 @@ async function toRemote(row) {
     word: row.word ?? '',
     translation: row.translation ?? '',
     translation2: row.translation2 ?? '',
+    translation3: row.translation3 ?? '',
     furigana: row.furigana ?? '',
     image: row.image ?? null,
     notes: row.notes ?? '',

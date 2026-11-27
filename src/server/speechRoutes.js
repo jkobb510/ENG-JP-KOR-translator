@@ -17,6 +17,14 @@ router.post('/', async (req, res) => {
       languageCode = 'ja-JP';
       voiceName = 'ja-JP-Neural2-B';
     }
+    if (language === 'en') {
+      languageCode = 'en-US';
+      voiceName = 'en-US-Neural2-F';
+    }
+    if (language === 'es') {
+      languageCode = 'es-US';
+      voiceName = 'es-US-Neural2-B';
+    }
 
     const [response] = await tts.synthesizeSpeech({
       input: { text },

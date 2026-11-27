@@ -113,6 +113,10 @@ button {
   font-size: 20px;
 }
 
+.es-text {
+  font-size: 20px;
+}
+
 textarea {
   border-radius: 8px;
   width: 500px;

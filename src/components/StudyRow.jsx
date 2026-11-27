@@ -9,9 +9,9 @@ import usePronunciation from '../hooks/usePronunciation.js';
 
 const SHOW_DELAY_MS = 1000;
 const HIDE_DELAY_MS = 200;
-const STUDY_FIELDS = ['word', 'translation', 'translation2'];
-const STUDY_LANGUAGES = ['ja', 'ko', 'en'];
-const NEXT_LANGUAGE_NAMES = ['Korean', 'English', 'Japanese'];
+const STUDY_FIELDS = ['word', 'translation', 'translation2', 'translation3'];
+const STUDY_LANGUAGES = ['ja', 'ko', 'en', 'es'];
+const NEXT_LANGUAGE_NAMES = ['Korean', 'English', 'Spanish', 'Japanese'];
 const ENGLISH_LANGUAGE = 'en';
 
 function getParentheticals(text) {

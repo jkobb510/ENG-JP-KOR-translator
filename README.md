@@ -10,6 +10,7 @@ This application provides an English, Japanese, and Korean study translator. A R
 
 * **Custom Overrides:** Exact input matches are served instantly from `overrides.json`, reducing API calls.
 * **Study translations:** Produces Japanese readings and romanization, Korean romanization, and available English translations.
+* **Japanese romaji input:** Automatically converts clearly romanized Japanese such as `takeshi` to hiragana before translation.
 * **Japanese and Korean pronunciation:** Uses Google Cloud Text-to-Speech Neural2 voices.
 * **Study table:** Stores study rows locally in IndexedDB and can synchronize them with the server.
 * **Custom translation rules:** Uses `overrides.json` to apply project-specific translations.
